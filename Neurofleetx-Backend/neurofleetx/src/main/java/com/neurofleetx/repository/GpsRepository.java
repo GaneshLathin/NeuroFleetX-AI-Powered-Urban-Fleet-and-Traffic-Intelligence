@@ -1,0 +1,18 @@
+package com.neurofleetx.repository;
+
+import com.neurofleetx.entity.GpsLog;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface GpsRepository extends JpaRepository<GpsLog, Long> {
+
+    List<GpsLog> findByVehicleVehicleIdOrderByTimestampDesc(Long vehicleId);
+
+    // Fetch the very latest log for a specific vehicle
+    @Query(value = "SELECT * FROM gps_logs WHERE vehicle_id = :vehicleId ORDER BY timestamp DESC LIMIT 1", nativeQuery = true)
+    GpsLog findLatestByVehicleId(Long vehicleId);
+}
